@@ -1,36 +1,20 @@
 _Head:
-	/* Set _Entry address */
 	adr		x1, _Payload
-
-	/* Jump to the real code */
 	b		_Start
 
-	/* Fake Linux kernel header */
-
 _StackBase:
-	/* Text Offset */
 	.quad UEFI_BASE
 
 _StackSize:
-	/* Image Size */
 	.quad UEFI_SIZE
 
-	/* Flags */
+	.quad 0
+	.quad 0
+	.quad 0
 	.quad 0
 
-	/* Reserved */
-	.quad 0
-
-	/* Reserved */
-	.quad 0
-
-	/* Reserved */
-	.quad 0
-
-	/* ARM64 Magic */
 	.ascii "ARM\x64"
 
-	/* Reserved */
 	.long 0
 
 _Start:
@@ -48,16 +32,16 @@ _CopyLoop:
 	ldr		x5, _StackBase
 
 _Entry:
-	/* ===== TEST BUILD: reset instead of jumping to UEFI ===== */
-	/* If the phone reboots in a loop, ABL DID execute our payload. */
-	mov		x0, #0x84000009		/* PSCI SYSTEM_RESET */
+	/* TEST BUILD: reset instead of jumping (probe whether ABL executes us) */
+	movz	x0, #0x0009
+	movk	x0, #0x8400, lsl #16
 	smc		#0
-	mov		x0, #0x84000009
+	movz	x0, #0x0009
+	movk	x0, #0x8400, lsl #16
 	hvc		#0
 	b		_Dead
 
 _Dead:
-	/* Spin if reset did not happen */
 	wfi
 	b		_Dead
 
@@ -65,4 +49,3 @@ _Dead:
 .align 4
 
 _Payload:
-	/* Your code will get ran right after this binary */
