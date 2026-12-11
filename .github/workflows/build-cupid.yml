@@ -1,0 +1,21 @@
+name: Build realme-cupid
+
+on:
+  workflow_dispatch:
+
+env:
+  WM_CI_BUILD: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: bash scripts/ci_setup.sh && ./build_uefi.py -d realme-cupid
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: uefi-images-realme-cupid
+          path: Build/*/ci_artifacts
+          compression-level: 9

@@ -1,0 +1,5 @@
+{
+    "default_aboot_args": {
+        "kernel_compressed": false
+    }
+}

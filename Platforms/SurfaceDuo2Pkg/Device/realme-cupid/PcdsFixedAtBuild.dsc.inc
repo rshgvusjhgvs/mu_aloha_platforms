@@ -1,0 +1,25 @@
+[PcdsFixedAtBuild.common]
+gAndromedaPkgTokenSpaceGuid.PcdMipiFrameBufferWidth|1080
+gAndromedaPkgTokenSpaceGuid.PcdMipiFrameBufferHeight|2400
+
+# Smbios Info
+gAndromedaPkgTokenSpaceGuid.PcdSmbiosSystemBrand|"realme"
+gAndromedaPkgTokenSpaceGuid.PcdSmbiosSystemModel|"GT"
+gAndromedaPkgTokenSpaceGuid.PcdSmbiosSystemRetailModel|"RMX2202"
+gAndromedaPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"MP"
+
+gAndromedaPkgTokenSpaceGuid.PcdABLProduct|"RMX2202"
+
+# Display Caller
+# gAndromedaPkgTokenSpaceGuid.PcdDisplayCallerExitDisableDisplay|FALSE
+# gAndromedaPkgTokenSpaceGuid.PcdDisplayCallerStallBeforeEnable|2000000
+
+[PcdsDynamicDefault.common]
+gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|1080
+gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|2400
+gEfiMdeModulePkgTokenSpaceGuid.PcdSetupVideoHorizontalResolution|1080
+gEfiMdeModulePkgTokenSpaceGuid.PcdSetupVideoVerticalResolution|2400
+gEfiMdeModulePkgTokenSpaceGuid.PcdSetupConOutColumn|135
+gEfiMdeModulePkgTokenSpaceGuid.PcdSetupConOutRow|126
+gEfiMdeModulePkgTokenSpaceGuid.PcdConOutColumn|135
+gEfiMdeModulePkgTokenSpaceGuid.PcdConOutRow|126
