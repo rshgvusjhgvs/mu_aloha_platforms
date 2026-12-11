@@ -17,53 +17,43 @@ _StackSize:
 
 	.long 0
 
-/* Splash framebuffer from device tree: 0xE4D00000, 35MB (cont_splash_region) */
-#define FB_BASE 0x00000000E4D00000
-
 _Start:
-	/* ---- Probe 1: paint BLUE (proves shim is running) ---- */
+	/* Probe 1: paint first 2MB of splash framebuffer (0xE4D00000) BLUE */
 	movz	x7, #0xD000, lsl #16
 	movk	x7, #0x00E4, lsl #32
-	movz	x8, #0x00FF			/* 0x000000FF (blue in RGBA/BGRA low byte) */
-	movz	x8, #0xFFFF, lsl #16		/* 0xFFFF0000 fallback colour */
-	movz	x8, #0x0000, lsl #0
-	movz	x8, #0x0000FF
-	movz	x8, #0x00FF, lsl #8		/* 0x0000FF00 green-> blue? keep simple */
-	movz	x8, #0x00FF			/* x8 = 0x00000000_000000FF */
-	movk	x8, #0x0000, lsl #16
+	movz	x8, #0x00FF
 	movz	x9, #0x0000
-	movk	x9, #0x0020, lsl #16		/* 2 MB */
-_paint_blue:
+	movk	x9, #0x0020, lsl #16
+1:
 	str	x8, [x7], #8
 	subs	x9, x9, #8
-	b.ne	_paint_blue
+	b.ne	1b
 
-	/* ---- Copy firmware payload to UEFI_BASE ---- */
+	/* Copy firmware payload to UEFI_BASE */
 	adr		x4, _Payload
 	ldr		x5, _StackBase
 	cmp		x4, x5
-	beq		_entry
-	ldr		x6,  _StackSize
-_copy:
+	beq		2f
+	ldr		x6, _StackSize
+3:
 	ldp		x2, x3, [x4], #16
 	stp		x2, x3, [x5], #16
 	subs	x6, x6, #16
-	b.ne	_copy
+	b.ne	3b
 
-	/* ---- Probe 2: paint RED (proves copy completed) ---- */
+	/* Probe 2: paint RED (copy completed) */
 	movz	x7, #0xD000, lsl #16
 	movk	x7, #0x00E4, lsl #32
-	movz	x8, #0xFFFF, lsl #16		/* 0xFFFF0000 red */
-	movk	x8, #0x00FF, lsl #0		/* 0xFFFF00FF magenta-ish, clearly non-blue */
-	movz	x8, #0xFFFF, lsl #16
+	movz	x8, #0x0000
+	movk	x8, #0xFF00, lsl #16		/* 0xFF000000 */
 	movz	x9, #0x0000
 	movk	x9, #0x0020, lsl #16
-_paint_red:
+4:
 	str	x8, [x7], #8
 	subs	x9, x9, #8
-	b.ne	_paint_red
+	b.ne	4b
 
-_entry:
+2:
 	ldr		x5, _StackBase
 	br		x5
 
