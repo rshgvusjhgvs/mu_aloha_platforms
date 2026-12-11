@@ -48,10 +48,17 @@ _CopyLoop:
 	ldr		x5, _StackBase
 
 _Entry:
-	br		x5
+	/* ===== TEST BUILD: reset instead of jumping to UEFI ===== */
+	/* If the phone reboots in a loop, ABL DID execute our payload. */
+	mov		x0, #0x84000009		/* PSCI SYSTEM_RESET */
+	smc		#0
+	mov		x0, #0x84000009
+	hvc		#0
+	b		_Dead
 
 _Dead:
-	/* We should never get here */
+	/* Spin if reset did not happen */
+	wfi
 	b		_Dead
 
 .text
