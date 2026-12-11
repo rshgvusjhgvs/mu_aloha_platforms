@@ -20,6 +20,7 @@ class Bootimg:
     header_version: int = 0
     kernel_compressed: bool = False
     emptyramdisk: bool = False
+    ramdisk_name: str = ""
     cmdline: str = ""
     pagesize: int = 4096
     base: int = 0
@@ -72,6 +73,7 @@ class Bootimg:
         self.kernel_compressed = cfg.get(
             "kernel_compressed", self.kernel_compressed)
         self.emptyramdisk = cfg.get("emptyramdisk", self.emptyramdisk)
+        self.ramdisk_name = cfg.get("ramdisk", self.ramdisk_name)
         self.pagesize = cfg.get("pagesize", self.pagesize)
         self.os_version = cfg.get("os_version", self.os_version)
         self.os_patch_level = cfg.get(
@@ -79,6 +81,9 @@ class Bootimg:
         self.base = int(cfg.get("base", hex(self.base)), 16)
         self.second_offset = int(
             cfg.get("second_offset", hex(self.second_offset)), 16)
+
+        if self.ramdisk_name:
+            self.ramdisk_path = os.path.join("Platforms", "SurfaceDuo2Pkg", "Device", "realme-cupid", self.ramdisk_name)
 
         # basic sanity checks
         if self.header_version > 4 or self.header_version < 0:
@@ -96,7 +101,9 @@ class Bootimg:
             "--os_version", self.os_version,
             "--os_patch_level", self.os_patch_level
         ]
-        if self.emptyramdisk:
+        if getattr(self, 'ramdisk_path', ''):
+            args.extend(["--ramdisk", self.ramdisk_path])
+        elif self.emptyramdisk:
             args.extend(["--ramdisk", "./PythonLibs/emptyramdisk"])
         if self.second_offset != 0:
             args.extend(["--second_offset", hex(self.second_offset)])
